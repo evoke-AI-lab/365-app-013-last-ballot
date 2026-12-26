@@ -1,0 +1,572 @@
+.vote .work {
+  grid-template-columns: minmax(0, 1fr) clamp(308px, 28vw, 386px);
+}
+.vote .card {
+  padding: 17px;
+}
+.vote #countGrid {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 10px;
+}
+.vote #countGrid > section,
+.vote #rest {
+  background: var(--bg);
+  border-radius: 16px;
+  color: var(--tone);
+  border: 1px solid transparent;
+  position: relative;
+  padding: 12px;
+  min-width: 0;
+}
+.vote #countGrid > section.won {
+  border-color: var(--tone);
+  box-shadow: inset 0 0 0 1.5px var(--tone);
+}
+.vote .candidate {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  justify-content: center;
+  font-weight: 730;
+  margin: 1px auto 0;
+  text-align: center;
+}
+.vote .candidate b,
+.vote .cid {
+  font-size: 13px;
+  color: white;
+  background: var(--tone);
+  width: 25px;
+  height: 25px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+}
+.vote .count {
+  font-size: clamp(37px, 4.2vw, 62px);
+  font-weight: 770;
+  text-align: center;
+  letter-spacing: -2px;
+  line-height: 1.1;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+}
+.vote .count small {
+  font-size: 15px;
+  letter-spacing: 0;
+}
+.vote .tallyhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.vote .tallyhead b {
+  font-size: 17px;
+  line-height: 1.4;
+}
+.vote .tallyhead span {
+  font-size: 14px;
+  color: var(--sub);
+}
+.vote .stamp {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--tone);
+  background: #ffffff91;
+  border-radius: 20px;
+  padding: 3px 10px;
+  display: block;
+  width: max-content;
+  margin: 7px auto 0;
+  min-height: 27px;
+}
+.vote .stamp:empty {
+  visibility: hidden;
+}
+.vote .tray,
+.vote .tickets {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: 6px;
+  margin: 12px auto 0;
+  max-width: calc(52px * var(--cols));
+}
+.vote .tickets {
+  margin: 0;
+  width: min(calc(49px * var(--cols)), 100%);
+  grid-template-columns: repeat(auto-fit, minmax(27px, 1fr));
+}
+.vote button.ticket {
+  position: relative;
+  isolation: isolate;
+  padding: 0;
+  width: 100%;
+  min-height: 0;
+  aspect-ratio: 1/1.03;
+  max-width: 54px;
+  min-width: 0;
+  border-radius: 6px;
+  font-size: clamp(11px, 1.15vw, 17px);
+  font-weight: 760;
+  color: var(--tone);
+  display: grid;
+  gap: 0;
+  background: #fffefa;
+  align-content: center;
+  justify-items: center;
+  border: 0;
+  box-shadow:
+    0 2px 0 color-mix(in srgb, var(--tone) 34%, transparent),
+    0 3px 8px #17353e0b;
+}
+.vote button.ticket::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 75%;
+  left: 12.5%;
+  height: 3px;
+  background: var(--orig);
+  border-radius: 0 0 3px 3px;
+}
+.vote .ticket sub {
+  position: absolute;
+  bottom: 4px;
+  font-size: 9px;
+  font-weight: 620;
+  color: var(--tone);
+  letter-spacing: 0.02em;
+}
+.vote .ticket:has(sub) {
+  padding-bottom: 10px;
+}
+.vote button.ticket.active {
+  box-shadow:
+    0 0 0 3px var(--tone),
+    0 7px 11px #132d3426;
+  z-index: 2;
+}
+.vote button.ticket.change {
+  outline: 2px dashed var(--orig);
+  outline-offset: 1px;
+}
+.vote button.ticket.moving {
+  z-index: 10;
+}
+.vote .shortpick {
+  margin-top: 12px;
+  padding: 9px 3px 0;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 14px;
+}
+.vote #rest {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  --bg: #eef0ee;
+  --tone: #5d6870;
+  margin-top: 9px;
+  padding: 9px 12px;
+}
+.vote #rest > span {
+  font-size: 13px;
+  white-space: nowrap;
+}
+.vote .pickpath {
+  font-size: 20px;
+  font-weight: 760;
+  color: var(--teal);
+}
+.vote .ticket svg {
+  width: 10px;
+  height: 10px;
+}
+.vote #trace {
+  line-height: 1.65;
+  font-size: 14px;
+  margin-top: 8px;
+}
+.vote #storyline {
+  font-size: 15px;
+  line-height: 1.55;
+  min-height: 46px;
+}
+.vote .hr {
+  position: relative;
+  height: 1px;
+  background: var(--line);
+}
+.vote .actionbox {
+  display: grid;
+  gap: 11px;
+}
+.vote .voteBtns {
+  display: flex;
+  gap: 8px;
+}
+.voteBtns > button {
+  flex: 1;
+}
+.vote #bill {
+  padding: 14px;
+  background: #f5f7f3;
+  border-radius: 14px;
+}
+.vote .pDots {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.vote .pDots i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #b2cec5;
+}
+.vote .pDots .filled {
+  background: #00705f;
+  width: 24px;
+  border-radius: 10px;
+}
+.vote #hintBox {
+  display: grid;
+  gap: 7px;
+}
+.vote .spot {
+  padding: 9px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 11px;
+  background: #faf8f1;
+}
+.vote .spot > span {
+  flex: 1;
+  font-size: 14px;
+}
+.vote .spot b {
+  font-weight: 750;
+}
+.vote .side {
+  gap: 14px;
+}
+.vote .scene-actions {
+  display: flex;
+  gap: 9px;
+  margin-top: 13px;
+}
+.vote .scene-actions button {
+  flex: 1;
+}
+.vote .ballotMenu {
+  display: grid;
+  gap: 10px;
+}
+.vote .choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.vote .choices button {
+  justify-content: start;
+  min-width: 0;
+  white-space: normal;
+  padding: 7px 12px;
+}
+.vote .choices button span {
+  font-size: 14px;
+}
+.vote input[type='number'] {
+  max-width: 84px;
+}
+.vote .ballotMenu .entry {
+  font-size: 22px;
+  letter-spacing: 1px;
+  min-height: 45px;
+  color: #126556;
+  font-weight: 700;
+}
+.vote .countpick {
+  margin-top: 4px;
+}
+.vote .empty-stage {
+  padding: 27px;
+  text-align: center;
+}
+.vote .empty-stage b {
+  font-size: 20px;
+  display: block;
+  margin-bottom: 10px;
+}
+.vote .fallen canvas {
+  filter: grayscale(0.8);
+  opacity: 0.5;
+}
+.vote .footnote {
+  font-size: 13px;
+}
+.vote .voteNames {
+  display: grid;
+  gap: 9px;
+}
+.vote .bigQueue {
+  padding: 31px 14px;
+  text-align: center;
+}
+.vote .bigQueue p {
+  margin: 16px auto 22px;
+}
+.vote .emptyVote {
+  display: block;
+}
+@media (max-width: 1100px) {
+  .vote .card {
+    padding: 13px;
+  }
+  .vote #countGrid {
+    gap: 8px;
+  }
+  .vote #countGrid > section {
+    padding: 9px;
+  }
+  .vote .candidate {
+    font-size: 14px;
+    gap: 5px;
+  }
+  .vote .shortpick {
+    flex-wrap: wrap;
+  }
+  .vote .tray {
+    gap: 5px;
+  }
+  .vote .ticket sub {
+    display: none;
+  }
+  .vote .ticket:has(sub) {
+    padding: 0;
+  }
+  .vote .work {
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+}
+@media (max-width: 890px) {
+  .vote .work {
+    grid-template-columns: 1fr;
+  }
+  .vote .side {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+  .vote .actionbox {
+    grid-column: 1;
+    grid-row: 1/3;
+    align-content: start;
+  }
+  .vote .side #bill {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .vote .side #hintBox {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .vote .side .extras {
+    grid-column: 1/-1;
+  }
+  .vote .candidate {
+    font-size: 15px;
+  }
+  .vote .tray {
+    gap: 6px;
+  }
+  .vote .ticket sub {
+    display: inline;
+  }
+  .vote .ticket:has(sub) {
+    padding-bottom: 10px;
+  }
+  .vote button.ticket {
+    font-size: 16px;
+  }
+}
+@media (max-width: 640px) {
+  .vote .card {
+    padding: 10px;
+  }
+  .vote #countGrid {
+    gap: 5px;
+  }
+  .vote #countGrid > section {
+    padding: 7px 6px 11px;
+    border-radius: 12px;
+  }
+  .vote .candidate {
+    gap: 3px;
+    font-size: 12px;
+  }
+  .vote .candidate b {
+    font-size: 10px;
+    width: 17px;
+    height: 17px;
+    border-radius: 4px;
+  }
+  .vote .count {
+    font-size: 33px;
+    line-height: 1.05;
+  }
+  .vote .count small {
+    display: none;
+  }
+  .vote .tray {
+    gap: 4px;
+    margin-top: 5px;
+  }
+  .vote button.ticket {
+    border-radius: 4px;
+    font-size: 11px;
+    min-height: 21px;
+    aspect-ratio: 1;
+  }
+  .vote .ticket sub {
+    display: none;
+  }
+  .vote .ticket:has(sub) {
+    padding: 0;
+  }
+  .vote .stamp {
+    font-size: 11px;
+    padding: 2px 5px;
+    min-height: 20px;
+    margin-top: 4px;
+  }
+  .vote .tallyhead {
+    margin-bottom: 9px;
+    gap: 6px;
+  }
+  .vote .tallyhead b {
+    font-size: 15px;
+  }
+  .vote .tallyhead span {
+    font-size: 12px;
+  }
+  .vote .work {
+    gap: 9px;
+  }
+  .vote .side {
+    display: flex;
+    gap: 10px;
+  }
+  .vote .shortpick {
+    font-size: 12px;
+    padding-top: 7px;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .vote .actionbox {
+    gap: 9px;
+  }
+  .vote #storyline {
+    min-height: 0;
+    font-size: 14px;
+  }
+  .vote .side .extras {
+    margin-top: 0;
+  }
+  .vote .footnote {
+    font-size: 12px;
+  }
+  .vote .n4 .candidate {
+    font-size: 11px;
+    display: flex;
+    flex-direction: column;
+  }
+  .vote .n4 .stamp {
+    font-size: 10px;
+  }
+  .vote .n4 .tray {
+    gap: 3px;
+  }
+  .vote .n4 #countGrid > section {
+    padding-left: 3px;
+    padding-right: 3px;
+  }
+  .vote .n4 button.ticket {
+    font-size: 10px;
+  }
+  .vote #rest {
+    padding: 6px;
+    gap: 8px;
+  }
+  .vote #rest .tickets {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  .vote #rest button.ticket {
+    max-width: 27px;
+    min-height: 26px;
+  }
+  .vote .lead h2 {
+    font-size: 17px;
+  }
+  .vote .lead button {
+    padding: 0 10px;
+  }
+  .vote .lead button .ic {
+    display: none;
+  }
+  .vote .scene-actions {
+    margin-top: 9px;
+  }
+  .vote #trace {
+    margin-top: 4px;
+  }
+  .vote #bill {
+    padding: 10px 13px;
+  }
+}
+@media (max-width: 360px) {
+  .vote .card {
+    padding: 8px;
+  }
+  .vote .candidate {
+    font-size: 11px;
+  }
+  .vote #countGrid > section {
+    padding: 4px 4px 9px;
+  }
+  .vote .tray {
+    gap: 3px;
+  }
+  .vote .shortpick {
+    gap: 4px;
+  }
+  .vote .n4 .candidate {
+    font-size: 10.5px;
+  }
+  .vote #countGrid {
+    gap: 4px;
+  }
+  .vote #countGrid > section {
+    padding: 4px 3px 9px;
+  }
+  .vote .pDots {
+    display: none;
+  }
+  .vote .lead h2 {
+    font-size: 16px;
+  }
+}

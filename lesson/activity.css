@@ -1,0 +1,454 @@
+/* Printed word cards and the sky table. Shared classroom controls live in their own shadow root. */
+body.switch-game{margin:0;background:#fbf5e8}
+.switch-game #app{--navy:#192f50;--rust:#ac422d;--base:#fffaf0;--muted:#576985;--teal:#147459;--shadow:0 3px 0 #192f50;
+ min-height:100svh;background-color:#fbf5e8;background-image:radial-gradient(#75593415 .9px,transparent 1px);background-size:13px 13px;color:var(--navy);
+ font-family:ui-rounded,'Avenir Next','Trebuchet MS','PingFang TC','Noto Sans TC',system-ui,sans-serif;font-size:16px;line-height:1.45}
+.switch-game #app *,.switch-game #app *:before,.switch-game #app *:after{box-sizing:border-box}
+.switch-game #app :is(h1,h2,p,ol){margin:0}
+.switch-game #app svg{display:block;flex:none;pointer-events:none}
+.switch-game #app button,.switch-game #app select,.switch-game #app input{font:inherit;color:inherit;margin:0;min-width:0;min-height:44px;border:0;background:none;border-radius:13px;letter-spacing:inherit;padding:0}
+.switch-game #app button{display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;touch-action:manipulation;font-weight:740;line-height:1.25;transition:transform .16s,box-shadow .16s,background-color .16s}
+.switch-game #app button:disabled{cursor:default}
+.switch-game #app :is(button,a,select,input):focus-visible{outline:3px solid #1082db;outline-offset:4px}
+.switch-game #app .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)}
+.switch-game #activity{max-width:1190px;margin:auto;padding:19px clamp(15px,3.2vw,46px) 40px}
+.switch-game .sign{width:1.3em;height:1.3em}
+.switch-game .s0{--paper:#ffda72;--accent:#93510c;--pale:#ffefbd;--mark:#783803}
+.switch-game .s1{--paper:#92dcf5;--accent:#11638e;--pale:#dcf6ff;--mark:#075b89}
+.switch-game .s2{--paper:#d2b9ff;--accent:#634599;--pale:#f2ecff;--mark:#5f3e96}
+.switch-game .s3{--paper:#8de2bc;--accent:#136f56;--pale:#ddf9ec;--mark:#126044}
+.switch-game .utility,.switch-game .g-tools,.switch-game .switcher,.switch-game .bound,.switch-game .turn-buttons,.switch-game .turn,.switch-game .button-line,.switch-game .stats,.switch-game .match-tag,.switch-game .turn-bar,.switch-game .rounds{display:flex;align-items:center;gap:9px}
+.switch-game .utility{justify-content:space-between;margin-bottom:16px}
+.switch-game .switcher{background:#ede5d2;border-radius:18px;gap:3px;padding:4px}
+.switch-game #app .switcher button{padding:7px 17px;font-size:16px}
+.switch-game #app .switcher [aria-pressed=true]{background:var(--navy);color:white;box-shadow:0 2px 2px #192f502b}
+.switch-game #app .compact,.switch-game #app .primary,.switch-game #app .smallbtn{padding:9px 15px;background:#fffdf5;border:1.5px solid #c9c2b3;border-bottom-width:3px;font-size:16px;min-height:46px}
+.switch-game #app .primary{background:#ffd361;color:var(--navy);border:2px solid var(--navy);box-shadow:0 3px 0 var(--navy);font-size:17px}
+.switch-game #app .primary:disabled{background:#ebe5db;box-shadow:none;border-color:#c2bbac;color:#6f7077}
+.switch-game #app .compact:hover,.switch-game #app .smallbtn:hover,.switch-game #app .compact[aria-pressed=true]{background:#e4f2fa;border-color:#839db7}
+.switch-game #app .compact:active,.switch-game #app .primary:active{transform:translateY(2px)}
+.switch-game .total,.switch-game .counter{display:inline-grid;place-items:center;border-radius:9px;min-width:23px;padding:2px 6px;font-size:14px;font-weight:800;color:var(--navy);background:#e9eef4}
+.switch-game #app button.writer{background:#fff9e5;border-color:#d8b969}
+.switch-game .writer .total{background:#ffdf80}
+.switch-game .sky{position:relative;isolation:isolate;background:#203a67;border:3px solid var(--navy);box-shadow:0 6px 0 var(--navy),0 12px 23px #1a31521f;border-radius:30px;padding:0 clamp(16px,2.4vw,31px) 23px;color:white}
+.switch-game .sky:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+ background:radial-gradient(ellipse at 80% -15%,#415f9a,transparent 49%),radial-gradient(#fff6da85 1.1px,transparent 1.8px) 13px 7px/163px 83px,radial-gradient(#fff9e795 .9px,transparent 1.8px) 8px 10px/117px 115px,radial-gradient(#91d2eb96 1px,transparent 1.5px) 9px 37px/213px 126px;box-shadow:inset 0 1px 0 #7289af}
+.switch-game .stats{font-size:16px;color:#dceaff;font-weight:600}
+.switch-game .stats strong{font-size:18px;color:white}
+.switch-game .bot{width:49px;height:45px}
+.switch-game .face{display:inline-grid;place-items:center;border-radius:50%;width:36px;height:36px;border:2px solid var(--navy);font-weight:850;color:#192f50}
+.switch-game .face.coral{background:#ff9d80}.switch-game .face.jade{background:#80e4c7}
+.switch-game .backs{display:block;position:relative;width:34px;height:29px;margin-inline:3px 0}
+.switch-game .backs i{position:absolute;top:1px;left:5px;width:19px;height:26px;background:linear-gradient(125deg,#9bb8fa 50%,#7194da 50%);border:2px solid white;border-radius:4px;transform:rotate(-14deg);box-shadow:0 0 0 1px #22355a}
+.switch-game .backs i:nth-child(2){left:10px;transform:rotate(2deg)}.switch-game .backs i:nth-child(3){left:15px;transform:rotate(20deg)}
+.switch-game #app .readable{font-size:clamp(28px,3.1vw,42px);letter-spacing:.015em;line-height:1.36;font-weight:820;color:white;text-wrap:balance;overflow-wrap:anywhere;text-shadow:0 3px #0c2349}
+.switch-game #app .readable:lang(en){font-size:clamp(29px,3.1vw,41px);letter-spacing:-.025em}
+.switch-game .readable .focus-word{color:#ffe288}
+.switch-game .zh-phrase{display:inline-block;max-width:100%;vertical-align:bottom;line-break:strict;overflow-wrap:break-word;text-wrap:wrap}
+.switch-game .player{margin-top:24px}
+.switch-game .turn-bar{justify-content:space-between;gap:15px;margin-bottom:24px;min-height:52px}
+.switch-game .turn{white-space:nowrap;gap:9px}
+.switch-game .turn strong{font-size:21px;font-weight:820;letter-spacing:-.01em}
+.switch-game .turn>span{font-size:15px;font-weight:650;color:#4d6078}
+.switch-game .hint{font-weight:690;font-size:17px;line-height:1.6;text-align:center;min-width:0;overflow-wrap:anywhere}
+.switch-game .hint.ask{color:#133e81}
+.switch-game .hint.incorrect{color:#9b3521}
+.switch-game .my-cards{display:flex;justify-content:center;gap:clamp(12px,1.5vw,21px);padding:0 10px}
+.switch-game #app .wordcard{display:flex;isolation:isolate;position:relative;flex-direction:column;min-height:218px;max-width:185px;flex:1 1 0;padding:11px 11px 20px;gap:5px;color:var(--navy);background:var(--paper);border:2.5px solid var(--navy);box-shadow:0 5px 0 var(--navy),0 8px 13px #192f502b;border-radius:19px;transform:rotate(var(--tilt,0deg));overflow:visible}
+.switch-game .wordcard:nth-child(1){--tilt:-3deg}.switch-game .wordcard:nth-child(2){--tilt:-1.5deg}.switch-game .wordcard:nth-last-child(2){--tilt:1.5deg}.switch-game .wordcard:last-child{--tilt:3deg}
+.switch-game .wordcard:before{content:"";position:absolute;inset:38px 7px 8px;border-radius:11px;z-index:-1;background:var(--base);pointer-events:none}
+.switch-game .handcard-top{display:flex;align-items:center;justify-content:space-between;width:100%;font-size:15px;font-weight:750;line-height:22px;gap:3px}
+.switch-game .theme{gap:4px;font-size:15px}
+.switch-game .art-frame{width:100%;display:grid;place-items:center;min-height:72px;flex:1;padding-top:5px}
+.switch-game .word-art{height:76px;width:89px;max-width:100%;filter:drop-shadow(0 3px 0 #1c365019)}
+.switch-game .wordcard strong{font-size:clamp(20px,1.9vw,26px);line-height:1.2;letter-spacing:.015em;font-weight:810;overflow-wrap:anywhere;max-width:100%;text-wrap:balance}
+.switch-game .wordcard strong:lang(en){font-size:clamp(18px,1.75vw,23px);letter-spacing:-.02em}
+.switch-game .match-tag{gap:3px;font-size:14px;line-height:1.3;font-weight:780;position:absolute;bottom:-15px;background:#13694f;color:white;border:2px solid var(--navy);padding:3px 11px;border-radius:15px;white-space:nowrap;box-shadow:0 2px 0 #192f5020}
+.switch-game .match-tag .sign{width:16px;height:16px}
+.switch-game #app .wordcard.dim{background:color-mix(in srgb,var(--paper) 60%,#dfded9);box-shadow:0 3px 0 #77808b;border-color:#80898c;filter:saturate(.55)}
+.switch-game .wordcard.dim:before{background:#f4f0e7}
+.switch-game .wordcard.dim .match-tag{color:#506077;background:#f4f0e7;border-color:#768394}
+.switch-game #app .wordcard.chosen{transform:translateY(-12px);outline:4px solid #08745f;outline-offset:4px}
+.switch-game #app .wordcard.chosen .match-tag{background:#ffe06d;color:var(--navy)}
+@media(hover:hover){.switch-game #app .wordcard.can:not(.chosen):hover{transform:rotate(-1deg) translateY(-9px);box-shadow:0 6px 0 #192f50,0 12px 18px #192f5040}.switch-game #app .wordcard.can:hover .word-art{transform:rotate(5deg)}}
+.switch-game .switch-panel{margin:30px auto 0;display:flex;align-items:center;justify-content:center;gap:23px;min-height:157px;border:2px solid var(--navy);background:#fffdf6;border-radius:25px;padding:25px;box-shadow:0 5px 0 #192f50}
+.switch-game .switch-panel>svg{width:73px;height:71px}
+.switch-game .switch-panel.complete>svg{color:#bb620d}
+.switch-game .switch-panel>.face{font-size:26px;width:54px;height:54px;flex:none}
+.switch-game #app h2{font-size:24px;font-weight:800;line-height:1.3;color:var(--navy)}
+.switch-game #app .switch-panel p{margin-top:6px;font-size:16px}
+.switch-game .switch-panel .primary{flex-shrink:0;padding:14px 19px}
+.switch-game .button-line{flex-wrap:wrap;justify-content:flex-end;gap:10px}
+.switch-game .walk{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:760px;padding:8px 14px;background:#fff2c9;border-radius:13px;margin:18px auto 0}
+.switch-game #app .ss-dialog{background:var(--base);padding:0;color:var(--navy);border:2px solid #192f50;box-shadow:0 6px 0 #192f50,0 30px 80px #06162c70;width:min(520px,calc(100% - 26px));max-height:calc(100dvh - 32px);overflow:auto;border-radius:23px;overscroll-behavior:contain}
+.switch-game #app .ss-dialog::backdrop{background:#0c2245ad}
+.switch-game .ss-cap{position:sticky;z-index:2;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fffaf0;padding:12px 19px;border-bottom:1px solid #d6cbb5}
+.switch-game .ss-details{display:grid;gap:15px;padding:18px 20px 22px}
+.switch-game .ss-dialog :is(label,b){font-weight:745}
+.switch-game #app .ss-cap .smallbtn{min-width:44px;padding:5px}
+.switch-game .ss-details .sub,.switch-game .caption{font-size:15px;color:#405674}
+.switch-game .lesson-card{display:flex;align-items:center;background:#233d69;padding:10px 17px;border-radius:16px;color:white;gap:14px;overflow-wrap:anywhere}
+.switch-game .lesson-card svg{width:27%;flex:none}
+.switch-game .lesson-card b{font-size:19px;line-height:1.3}
+.switch-game .lesson-card .focus-word{color:#ffdf7d}
+.switch-game #app .lesson-card p{color:#d0dcef;margin-bottom:6px;font-size:15px}
+.switch-game .rules{padding-inline-start:22px;line-height:1.55}
+.switch-game .rules li+li{margin-top:8px}
+.switch-game .rules li::marker{color:#ac422d;font-weight:800}
+.switch-game .part-options{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.switch-game #app .part-options button{background:#f3ead6;font-size:15px;padding:10px 3px;flex-direction:column;gap:4px}
+.switch-game #app .part-options [aria-pressed=true]{color:white;background:#223a66}
+.switch-game .replace{display:flex;align-items:center;gap:9px}
+.switch-game #app :is(#phrase,#give-up){border:1.8px solid #abb3bd;border-radius:12px;background:white;padding:8px 10px;color:#182d4b;font-size:17px}
+.switch-game #app #give-up{flex:1}
+.switch-game #app #phrase{width:100%;margin-top:-7px}
+.switch-game #app #phrase-info{margin-top:-9px;font-size:14px}
+.switch-game .preview-phrase{border-radius:12px;padding:14px;background:#f1e8d5;font-size:21px;font-weight:720;line-height:1.5;overflow-wrap:anywhere}
+.switch-game .preview-phrase .focus-word,.switch-game .line-page .focus-word{color:#9b351b;text-decoration:underline solid #d67843 2px;text-underline-offset:4px}
+.switch-game .entries{display:grid;max-height:32vh;overflow:auto;border:1px solid #d3cbb8;border-radius:14px;background:white;gap:4px;padding:4px}
+.switch-game #app .line-page{justify-content:start;text-align:left;width:100%;padding:10px;font-size:16px;gap:10px;font-weight:640;line-height:1.5;overflow-wrap:anywhere}
+.switch-game #app .line-page[aria-pressed=true]{background:#fff0bd}
+.switch-game .line-page .sign{width:17px;height:17px;flex:none;margin-left:auto}
+/* The pile and word chain remain visible and usable as the story grows. */
+.switch-game #activity{max-width:1220px;padding-top:15px}
+.switch-game .sky{padding:16px clamp(15px,2vw,28px) 23px;overflow:visible}
+.switch-game .skycap,.switch-game .round-info,.switch-game .current-line,.switch-game .stamp,.switch-game .label,.switch-game .move-receipt,.switch-game .caption,.switch-game .personal,.switch-game .try-ends{display:flex;align-items:center;gap:9px}
+.switch-game .skycap{justify-content:space-between;gap:10px;position:relative;z-index:2}
+.switch-game .round-info{flex:1;gap:19px;flex-wrap:wrap}
+.switch-game .current-line{padding:6px 11px;border-radius:24px;background:#142b51e8;box-shadow:inset 0 1px 1px #091e44;font-weight:760}
+.switch-game .line-id{font-size:16px;color:#f1f5ff}
+.switch-game .stamp{flex:none;border-radius:18px;line-height:1.25;padding:5px 9px;font-size:14px;gap:4px;background:#ffe08b;color:#5b3a0a;font-weight:760}
+.switch-game .stamp.ok{background:#91edc7;color:#103e35}
+.switch-game .stamp svg{width:15px;height:15px}
+.switch-game #app .draw-stack{background:#ffdd79;color:#192f50;gap:12px;padding:5px 16px 5px 6px;border:2px solid #142b51;border-radius:20px;box-shadow:0 4px 0 #11294c,0 5px 12px #040c2530;text-align:left}
+.switch-game #app .draw-stack:not(:disabled):hover{background:#ffe99f;transform:translateY(-2px)}
+.switch-game #app .draw-stack:active{transform:translateY(2px)}
+.switch-game #app .draw-stack:disabled{color:#374c66;background:#f1e6c9}
+.switch-game .pack{position:relative;width:69px;height:60px;flex:none}
+.switch-game .deck-art{width:80px;position:absolute;top:-12px;left:-5px;transform:rotate(-6deg);filter:drop-shadow(0 3px 4px #0d153951)}
+.switch-game .deck-count{position:absolute;right:-3px;bottom:-5px;font-size:14px;background:white;color:#152d50;padding:2px 6px;border-radius:9px;border:1.5px solid #152d50;line-height:1.2}
+.switch-game .draw-words{display:grid;gap:2px}
+.switch-game .draw-words b{font-size:19px;font-weight:820}
+.switch-game .draw-words small{font-size:15px;font-weight:700}
+.switch-game .chain-zone{position:relative;display:grid;grid-template-columns:163px minmax(0,1fr) 163px;gap:18px;align-items:center;margin-top:17px}
+.switch-game .chain{min-width:0;position:relative;display:grid;align-items:center;justify-items:center}
+.switch-game .is-first .chain:before{content:"";inset:23% 6% 24%;display:block;position:absolute;border:2px dashed #94c6ec5c;border-radius:50%;transform:rotate(-9deg)}
+.switch-game .mascot{position:absolute;width:clamp(125px,14vw,183px);left:calc(50% + 70px);bottom:12px;transform:rotate(9deg);z-index:0}
+.switch-game .mascot .explorer{width:100%;overflow:visible}
+.switch-game .card-strip{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;justify-content:center;width:100%;min-width:0}
+.switch-game .table-card{position:relative;background:var(--base);color:var(--navy);border:2px solid #172d51;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;max-width:100%;width:clamp(120px,14vw,166px);padding:9px 10px 13px;box-shadow:inset 0 29px var(--paper),0 4px #11284a,0 9px 12px #09152c44;border-radius:15px;overflow-wrap:anywhere;text-align:center}
+.switch-game .table-card .label{font-size:14px;line-height:19px;font-weight:780;gap:5px;margin:-4px 0 2px}
+.switch-game .table-card .word-art{width:65px;height:51px;flex:1;margin:2px 0}
+.switch-game .table-card b{font-size:clamp(19px,1.8vw,24px);line-height:1.22;max-width:100%;font-weight:800}
+.switch-game .table-card.recent{outline:3px solid #ffe283;outline-offset:2px}
+.switch-game .opening .table-card{width:auto;min-width:200px;max-width:72%;min-height:158px;padding:11px 22px 15px;transform:rotate(-2.4deg);border-radius:19px;box-shadow:inset 0 33px var(--paper),0 5px #11284a,0 12px 15px #09152c66}
+.switch-game .opening .label{font-size:16px;line-height:22px}
+.switch-game .opening .word-art{width:108px;height:74px;flex:auto}
+.switch-game .opening b{font-size:clamp(23px,2.3vw,31px)}
+.switch-game .extended{gap:9px}
+.switch-game .extended .table-card{flex:0 1 auto;display:grid;width:auto;padding:5px 10px 7px;box-shadow:inset 0 23px var(--paper),0 3px #192f50;border-radius:11px}
+.switch-game .extended .table-card .label{font-size:13px;margin:0 0 3px;line-height:16px;justify-content:center}
+.switch-game .extended .word-art{display:none}
+.switch-game .extended .table-card b{font-size:19px}
+.switch-game .penned{display:inline-flex;vertical-align:middle;margin:-3px 3px 0 0;padding:2px;border-radius:50%;background:#fff4c8;border:1px solid var(--navy);font-size:13px}
+.switch-game #app .edge{border:2.5px dashed #85e2d1;border-radius:22px;color:#adf5e3;background:#0e305d70;flex-direction:column;gap:8px;padding:13px 6px;min-height:103px;line-height:1.2;font-size:19px;font-weight:800}
+.switch-game #app .edge .sign{width:34px;height:34px}
+.switch-game #app .edge.tail{border-color:#ffbc99;color:#ffd0af}
+.switch-game #app .edge:not(:disabled):is(.aim,:hover,:focus-visible){background:#a9f5da;color:#153a47;border-color:#0c374e;border-style:solid;box-shadow:0 4px 0 #0a2542}
+.switch-game #app .tail:not(:disabled):is(.aim,:hover,:focus-visible){background:#ffb991;color:#512620}
+.switch-game #app .edge:disabled{opacity:.6}
+.switch-game #app .readable{font-size:clamp(23px,2.6vw,33px);text-wrap:balance;text-align:center;line-height:1.33;margin:20px auto 0;max-width:1020px}
+.switch-game #app .readable.sr-only{padding:0;margin:0}
+.switch-game .move-receipt{justify-content:center;gap:6px;text-align:center;font-size:16px;margin-top:18px;font-weight:720;color:#2f4f68;overflow-wrap:anywhere}
+.switch-game .move-receipt+.player{margin-top:9px}
+.switch-game .player{margin-top:19px}
+.switch-game .turn-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:21px;min-height:48px}
+.switch-game .turn,.switch-game .turn-buttons{flex:none}
+.switch-game .turn-bar .hint{min-width:0;overflow-wrap:anywhere;font-size:17px;font-weight:700;color:#192f50;line-height:1.4;text-align:center}
+.switch-game .turn-bar .hint.incorrect{color:#98371a}
+.switch-game .turn-bar .hint.ask{color:#184682}
+.switch-game .turn strong{font-size:20px;font-weight:820}
+.switch-game .my-cards{display:flex;justify-content:center;gap:clamp(12px,1.5vw,21px);padding:0 11px;flex-wrap:wrap;row-gap:30px}
+.switch-game #app .wordcard{min-height:195px;flex:1 1 145px}
+.switch-game .handcard-top{justify-content:center;gap:6px;font-size:16px}
+.switch-game .handcard-top em{position:absolute;right:2px;top:-11px;font-size:13px;border-radius:9px;background:#fff4bf;padding:1px 6px;color:#76330a;font-style:normal;border:1px solid var(--navy)}
+.switch-game .wordcard strong{max-width:100%;min-width:0;overflow-wrap:anywhere;margin:3px 0 12px}
+.switch-game .wordcard strong:lang(en){font-size:clamp(17px,1.63vw,22px)}
+.switch-game .walk{margin:16px auto 0;padding:4px 8px 4px 15px;border:1px dashed #a17327}
+.switch-game .switch-panel>div,.switch-game .ss-details>*,.switch-game .line-page>span,.switch-game .lesson-card>div{min-width:0;overflow-wrap:anywhere}
+.switch-game .switch-panel .button-line{justify-content:center}
+.switch-game .caption{flex-wrap:wrap}
+.switch-game .ss-details .personal{font-weight:700;color:#783803}
+.switch-game .ss-details .personal svg{width:18px}
+.switch-game .line-page .stamp{margin-left:auto}
+.switch-game .line-page .stamp .sign{width:14px;height:14px;margin:0}
+.switch-game #app .line-page>.sign{margin:0}
+.switch-game .ss-details .try-ends{flex-wrap:wrap}
+.switch-game #app .try-ends button{font-size:15px;padding:6px 9px}
+.switch-game .ss-details .word-art{width:24%;height:auto}
+@keyframes face-up{from{opacity:.35;transform:translateY(-32px) rotate(-10deg) scale(.88)}to{opacity:1}}
+@keyframes show-edge{30%{translate:4px}70%{translate:-4px}}
+.switch-game .arriving{animation:face-up .28s cubic-bezier(.17,.69,.39,1.2)}
+.switch-game .toss .deck-art{animation:face-up .42s ease-out}
+.switch-game .edge.wiggle{animation:show-edge .24s linear}
+@media(max-width:990px){
+ .switch-game #activity{padding:13px 16px 40px}
+ .switch-game .chain-zone{grid-template-columns:125px minmax(0,1fr) 125px;gap:12px}
+ .switch-game #app .edge{min-height:95px;font-size:17px}
+ .switch-game .table-card{width:calc(50% - 6px);max-width:150px}
+ .switch-game .opening .table-card{min-width:160px;max-width:70%}
+ .switch-game .opening .table-card b{font-size:24px}
+ .switch-game .mascot{left:calc(50% + 55px)}
+ .switch-game .turn-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px}
+ .switch-game .turn-bar .hint{grid-column:1/-1;grid-row:2;min-height:26px;font-size:16px}
+ .switch-game .turn-buttons{grid-column:2;grid-row:1}
+ .switch-game .turn{gap:7px;white-space:normal;flex-wrap:wrap}
+ .switch-game .turn strong{font-size:18px}
+ .switch-game .my-cards{padding:0 10px;gap:25px 10px}
+ .switch-game #app .wordcard{padding:8px 9px 14px;min-height:181px;flex-basis:125px}
+ .switch-game .wordcard:before{inset:33px 6px 7px}
+ .switch-game .art-frame{min-height:60px}.switch-game .word-art{height:58px}
+ .switch-game .handcard-top{font-size:14px;gap:4px}
+ .switch-game .switch-panel{gap:12px;padding:17px}
+ .switch-game #app h2{font-size:21px}
+}
+@media(max-width:755px){
+ .switch-game #activity{padding:9px 12px 34px}
+ .switch-game .utility{margin-bottom:10px;gap:5px}
+ .switch-game #app .switcher button,.switch-game #app .compact,.switch-game #app .primary{font-size:15px;padding-inline:10px}
+ .switch-game .g-tools,.switch-game .turn-buttons{gap:5px}
+ .switch-game #app .help{width:44px;padding:4px}.switch-game .help span{display:none}
+ .switch-game .sky{border-width:2px;border-radius:22px;padding:10px 13px 14px;box-shadow:0 4px 0 var(--navy)}
+ .switch-game .round-info{display:grid;gap:5px;min-width:0;justify-items:start}
+ .switch-game .line-id,.switch-game .stamp{font-size:14px}
+ .switch-game .current-line{padding:3px 4px 3px 8px;gap:6px}
+ .switch-game .stamp{padding:4px 6px}
+ .switch-game .stats{gap:6px;font-size:14px}
+ .switch-game .stats strong{font-size:16px}
+ .switch-game .stats .bot{width:38px;height:31px}
+ .switch-game .stats .face{width:30px;height:30px}
+ .switch-game #app .draw-stack{gap:7px;padding:6px 11px 6px 0;border-radius:15px}
+ .switch-game .draw-stack>.sign{display:none!important}
+ .switch-game .pack{width:54px;height:47px}
+ .switch-game .deck-count{font-size:13px;padding:1px 5px;right:-1px}
+ .switch-game .deck-art{width:66px}
+ .switch-game .draw-words b{font-size:16px}.switch-game .draw-words small{font-size:14px}
+ .switch-game .chain-zone{grid-template-columns:1fr 1fr;gap:15px 9px;margin-top:12px}
+ .switch-game .chain{grid-row:1;grid-column:1/-1}
+ .switch-game .opening .table-card{padding:9px 14px 11px;min-height:118px;min-width:145px;box-shadow:inset 0 27px var(--paper),0 5px #11284a;border-radius:15px}
+ .switch-game .mascot{width:103px;left:calc(50% + 65px);bottom:4px}
+ .switch-game .opening .label{font-size:14px;line-height:17px}
+ .switch-game .opening .word-art{width:88px;height:52px}
+ .switch-game .opening .table-card b{font-size:22px}
+ .switch-game .table-card{padding:6px 8px 10px;max-width:165px;box-shadow:inset 0 24px var(--paper),0 3px #122d51}
+ .switch-game .table-card b{font-size:18px}
+ .switch-game .table-card .word-art{width:50px;height:36px}
+ .switch-game .table-card .label{font-size:13px;line-height:20px}
+ .switch-game .card-strip:has(.table-card:nth-child(3)) .word-art{display:none}
+ .switch-game .card-strip:has(.table-card:nth-child(3)) .table-card{width:auto;max-width:100%}
+ .switch-game .card-strip:has(.table-card:nth-child(3)) .table-card b{font-size:17px;margin-top:2px}
+ .switch-game #app .edge{flex-direction:row;gap:7px;min-height:49px;font-size:17px;padding:7px 4px;border-width:2px;border-radius:14px}
+ .switch-game #app .edge.tail{flex-direction:row-reverse}
+ .switch-game #app .edge .sign{width:21px;height:21px}
+ .switch-game #app .readable{font-size:20px;margin-top:12px}
+ .switch-game .player{margin-top:13px}
+ .switch-game .turn-bar{margin-bottom:15px}
+ .switch-game .my-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 9px;padding:0 2px}
+ .switch-game #app .wordcard{min-height:133px;max-width:none;border:2px solid #192f50;padding:5px 7px 10px;border-radius:14px;gap:2px;transform:none;box-shadow:0 3px 0 #192f50}
+ .switch-game .wordcard:before{inset:29px 4px 5px}
+ .switch-game .wordcard .art-frame{min-height:45px;flex:1 1 auto;padding-top:2px}
+ .switch-game .wordcard .word-art{height:44px;width:59px}
+ .switch-game .wordcard strong{font-size:18px;margin:1px 0 6px}
+ .switch-game .wordcard strong:lang(en){font-size:16px;line-height:1.12}
+ .switch-game .match-tag{font-size:14px;padding:2px 6px;gap:3px;bottom:-11px}
+ .switch-game .match-tag .sign{width:14px}
+ .switch-game #app .wordcard.chosen{transform:translateY(-4px);outline-width:3px;outline-offset:2px}
+ .switch-game .move-receipt{font-size:15px;margin-top:13px;line-height:1.3}
+ .switch-game .switch-panel{padding:17px;gap:10px 15px;display:grid;grid-template-columns:auto 1fr;margin-top:20px}
+ .switch-game .switch-panel>svg{width:52px;height:52px}
+ .switch-game .switch-panel>.primary,.switch-game .switch-panel>.button-line{grid-column:1/-1;justify-self:stretch;justify-content:center}
+}
+@media(max-width:520px){
+ .switch-game #activity{padding:8px 9px 35px}
+ .switch-game .utility{margin-bottom:8px}
+ .switch-game #app .switcher button,.switch-game #app .compact{font-size:14px;padding-inline:7px;gap:4px;min-height:44px}
+ .switch-game .switcher{padding:3px;gap:0;border-radius:14px}
+ .switch-game .switcher button .sign{width:16px}
+ .switch-game #app .switcher button:lang(en) .sign{display:none}
+ .switch-game .total{min-width:18px;padding:1px 4px}
+ .switch-game .stats .backs{display:none}
+ .switch-game .stats .face{display:none}
+ .switch-game .stats .bot{width:34px;height:30px}
+ .switch-game .round-info{gap:3px}
+ .switch-game .current-line .sign{display:none!important}
+ .switch-game .stamp{font-size:13px}
+ .switch-game .skycap{gap:5px}
+ .switch-game .draw-words b{font-size:15px}.switch-game .draw-words small{font-size:13px}
+ .switch-game .turn strong{font-size:17px}
+ .switch-game .turn>span{font-size:14px}
+ .switch-game .turn-bar .hint{font-size:16px}
+ .switch-game #app h2{font-size:20px}
+ .switch-game .ss-cap{padding:10px 13px}.switch-game .ss-details{padding:12px 13px 16px;gap:12px}
+ .switch-game #app .part-options button{font-size:14px}
+ .switch-game .lesson-card{padding:10px;gap:9px}.switch-game .lesson-card b{font-size:17px}
+ .switch-game .line-page .stamp .sign{display:none}
+ .switch-game #app .line-page{padding:9px 6px;gap:6px}
+ .switch-game .walk{font-size:15px}
+}
+@media(max-width:375px){
+ .switch-game #app .switcher .sign,.switch-game .utility .total,.switch-game .mascot{display:none}
+ .switch-game #app .switcher button,.switch-game #app .compact{padding-inline:5px}
+ .switch-game #app .edge{font-size:15px}
+ .switch-game .stats .bot{display:none}
+ .switch-game .draw-words small{font-size:12px}
+ .switch-game .pack{width:43px}.switch-game .deck-art{width:58px}
+ .switch-game .current-line{gap:3px;padding-left:5px}
+ .switch-game .line-id,.switch-game .stamp{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.switch-game #app *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Compact the rail, never replace it or hide any of its phrases. */
+.switch-game #app .extended .word-art{display:none}
+.switch-game #app .hint.incorrect{color:#98371a}
+.switch-game #app .readable:lang(en){font-size:clamp(23px,2.45vw,33px)}
+.switch-game #app .readable:lang(zh-HK)>span{display:inline-block;max-width:100%;vertical-align:top}
+.switch-game #app .table-card b{overflow-wrap:anywhere}
+.switch-game #app .card-strip .label .sign{max-height:17px}
+.switch-game #app .my-cards .wordcard>.handcard-top,.switch-game .table-card>.label{min-width:0}
+.switch-game #app .hint:empty{display:none}
+@media(max-width:755px){
+ .switch-game #app .card-strip:has(.table-card:nth-child(3)) .word-art{display:none}
+ .switch-game #app .readable:lang(en){font-size:19px}
+ .switch-game #app .extended .table-card .label{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+ .switch-game #app .extended .table-card{padding:5px 8px 7px;border-top:5px solid var(--paper);box-shadow:0 3px #132745}
+ .switch-game #app .extended .table-card b{font-size:16px;line-height:1.18;margin-top:0}
+ .switch-game #app .extended .table-card b:lang(zh-HK){font-size:17px}
+ .switch-game .extended{gap:8px 7px}
+ .switch-game .label{gap:4px}
+ .switch-game .handcard-top em{font-size:12px}
+ .switch-game .ss-details .word-art{width:18%}
+}
+
+/* Each numbered line stays in place. The selected one has a cream writing strip.
+   Only the sentence list scrolls when a game grows beyond a few lines. */
+.switch-game .rows-head{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#efefff;font-size:15px;font-weight:720;margin:8px 3px 5px}
+.switch-game .rows-more{color:#ffe18b;font-size:14px}
+.switch-game .row-list{position:relative;display:grid;align-content:start;gap:7px;max-height:clamp(148px,25vh,230px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#93c0df #182c4d;border-radius:13px}
+.switch-game #app button.table-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;justify-content:stretch;align-items:center;gap:12px;width:100%;height:auto;min-height:49px;border:1px solid #819aba;border-radius:13px;padding:7px 12px 7px 8px;background:#10294f;color:#fffefa;text-align:left;line-height:1.32;font-size:clamp(18px,1.7vw,23px);font-weight:730;opacity:1;box-shadow:none;touch-action:pan-y}
+.switch-game #app button.table-row:not(:disabled):hover{background:#2a4e73;border-color:#b2e5f0}
+.switch-game #app button.table-row.selected,.switch-game #app button.table-row.selected:hover{background:#fff5d5;color:var(--navy);border-color:#ffda72;box-shadow:inset 0 0 0 2px #ffdb75}
+.switch-game #app button.table-row:focus-visible{outline:3px solid #59bafa;outline-offset:-3px}
+.switch-game .row-num,.switch-game .row-label{display:inline-flex;align-items:center;justify-content:center;flex:none}
+.switch-game .row-num{border-radius:50%;width:32px;height:32px;color:white;background:#415984;font-size:16px;font-weight:820}
+.switch-game .table-row.selected .row-num{color:#172b4d;background:#ffda72}
+.switch-game .row-text{overflow-wrap:anywhere;min-width:0}
+.switch-game .row-label{color:#9df2ce;font-size:15px;font-weight:790;gap:4px;white-space:nowrap}
+.switch-game .row-label .sign{width:16px;height:16px}
+.switch-game .table-row.selected .row-label{color:#714108}
+.switch-game .table-row.selected .focus-word{color:#a73b20}
+.switch-game .wordcard.elsewhere .match-tag{background:#d8ecff;color:#1b3c5f}
+.switch-game .multi .chain-zone{margin-top:13px}
+.switch-game .multi .card-strip{gap:8px}
+.switch-game #app .multi .card-strip .table-card{width:auto;max-width:100%;min-width:0;min-height:0;transform:none;padding:5px 11px 7px;gap:2px;border-radius:12px;box-shadow:inset 0 25px var(--paper),0 3px #122d51}
+.switch-game #app .multi .card-strip .table-card .label{margin:0 0 4px;font-size:14px;line-height:18px;justify-content:center}
+.switch-game #app .multi .card-strip .table-card b{font-size:20px;line-height:1.18}
+.switch-game #app .multi .card-strip .table-card .word-art{display:none}
+.switch-game #app .multi .opening .table-card{padding:8px 15px;display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr);box-shadow:inset 0 5px var(--paper),0 3px #122d51;gap:2px 10px}
+.switch-game #app .multi .opening .table-card .word-art{display:block;grid-column:1;grid-row:1 / 3;width:58px;height:46px}
+.switch-game #app .multi .opening .table-card .label{grid-column:2;grid-row:1;font-size:14px;margin:0}
+.switch-game #app .multi .opening .table-card b{grid-column:2;grid-row:2;font-size:23px}
+@media (max-width:700px){
+ .switch-game .rows-head{font-size:14px;margin:8px 1px 5px}
+ .switch-game .rows-more{font-size:12px}
+ .switch-game .row-list{max-height:155px;gap:5px}
+ .switch-game #app button.table-row{min-height:44px;padding:6px 8px 6px 6px;gap:7px;font-size:17px;border-radius:11px;line-height:1.26}
+ .switch-game #app button.table-row:lang(en){font-size:16px}
+ .switch-game .row-num{width:26px;height:26px;font-size:14px}
+ .switch-game .row-label{font-size:13px;gap:2px}
+ .switch-game .row-label .sign{width:14px;height:14px}
+ .switch-game .multi .chain-zone{margin-top:10px;gap:10px 8px}
+ .switch-game #app .multi .card-strip{gap:7px}
+ .switch-game #app .multi .card-strip .table-card:not(:only-child){padding:5px 7px 6px;border-top:4px solid var(--paper);box-shadow:0 3px #142545}
+ .switch-game #app .multi .card-strip .table-card:not(:only-child) .label{position:absolute;width:1px;height:1px;clip-path:inset(100%);overflow:hidden}
+ .switch-game #app .multi .card-strip .table-card b{font-size:16px}
+ .switch-game #app .multi .opening .table-card{padding:5px 10px 6px;gap:0 7px}
+ .switch-game #app .multi .opening .table-card .word-art{width:46px;height:36px}
+ .switch-game #app .multi .opening .table-card .label{font-size:12px;line-height:16px}
+ .switch-game #app .multi .opening .table-card b{font-size:18px}
+ .switch-game #app .multi .chain-zone .edge{min-height:44px}
+ .switch-game .multi+.move-receipt{font-size:14px;line-height:1.3;padding:6px 9px;margin-top:6px}
+}
+
+.switch-game .row-list:has(.table-row:nth-child(2):last-child){max-height:min(270px,36svh)}
+@media(max-width:700px){
+ .switch-game .multi~.player{margin-top:8px}
+ .switch-game .multi~.player .turn-bar{margin-bottom:10px;gap:2px}
+ .switch-game .multi~.player .my-cards{row-gap:16px}
+ .switch-game #app .multi~.player .my-cards:has(.wordcard:nth-child(4)) .wordcard{min-height:105px;padding:3px 6px 15px}
+ .switch-game #app .multi~.player .my-cards:has(.wordcard:nth-child(4)) .art-frame{min-height:31px;padding-top:1px}
+ .switch-game #app .multi~.player .my-cards:has(.wordcard:nth-child(4)) .word-art{width:47px;height:30px}
+ .switch-game .multi~.player .wordcard strong{margin:0 0 4px}
+}
+
+@media(max-width:700px){
+ .switch-game #app .multi~.player .my-cards:has(.wordcard:nth-child(4)) .art-frame{min-height:27px}
+ .switch-game #app .multi~.player .my-cards:has(.wordcard:nth-child(4)) .word-art{height:26px}
+ .switch-game .multi~.player .turn-bar{margin-bottom:8px}
+ .switch-game .multi~.player .my-cards{row-gap:14px}
+}
+
+/* Power marks live in the card header, outside the illustration and the words. */
+.switch-game .power-mark{display:inline-flex;flex:none;justify-content:center;align-items:center;min-width:31px;height:23px;border-radius:8px;line-height:1;background:#ad3424;color:white;font-size:17px;font-weight:850;letter-spacing:-.025em;box-shadow:0 2px 0 #6b200f}
+.switch-game .power-mark.shield{border-radius:10px;background:#076454;box-shadow:0 2px 0 #064638;min-width:26px}
+.switch-game .power-mark.shield svg.sign{width:19px;height:19px}
+.switch-game #app .wordcard.dim.challenge{filter:saturate(.88)}
+.switch-game #app .wordcard.received{border-color:#983425}
+.switch-game #app .wordcard.received .handcard-top em{background:#fff1da;color:#982f20;border:2px solid #a63c2b}
+.switch-game .shield-strip{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.switch-game .shield-owner{display:inline-flex;align-items:center;gap:5px;border-radius:11px;padding:4px 10px;background:#acf4dd;color:#073e3a;font-size:15px;font-weight:800;line-height:1.25}
+.switch-game .shield-owner svg{width:18px;height:18px}
+.switch-game .classic-rule{font-weight:680;font-size:14px;line-height:1.35;color:#f6edbb;margin-top:8px}
+.switch-game .ss-details .classic-rule{color:var(--navy)}
+.switch-game .power-preview{display:inline-flex;align-items:center;gap:8px;text-wrap:balance}
+.switch-game .power-report{display:flex;align-items:center;justify-content:center;gap:10px;width:fit-content;max-width:100%;margin:14px auto 0;line-height:1.3;font-weight:760;font-size:17px;text-align:left;background:#ddf6e9;color:#064638;border:1px solid #67a78a;padding:8px 14px;border-radius:13px}
+.switch-game .power-report.draw2{background:#ffebd8;border-color:#d18162;color:#85311d}
+.switch-game .power-report span:last-child{min-width:0;overflow-wrap:anywhere}
+.switch-game .lesson-powers{display:grid;gap:10px;background:#f4f1e4;border-radius:16px;padding:14px 16px}
+.switch-game .lesson-powers>p{display:flex;align-items:flex-start;gap:13px}
+.switch-game .lesson-powers small{font-size:14px;font-weight:630;line-height:1.4}
+.switch-game #app .lesson-powers p .power-mark{margin-top:2px}
+@media(max-width:900px){
+ .switch-game .wordcard .power-mark{font-size:15px;min-width:27px;height:20px}
+ .switch-game .wordcard .power-mark.shield{min-width:22px}
+ .switch-game .wordcard .power-mark.shield .sign{width:17px;height:17px}
+}
+@media(max-width:700px){
+ .switch-game .handcard-top .power-mark{font-size:14px;min-width:24px;height:18px;border-radius:7px}
+ .switch-game .handcard-top .power-mark.shield{min-width:20px}
+ .switch-game .wordcard .power-mark.shield .sign{width:16px;height:16px}
+ .switch-game .challenge .handcard-top{gap:4px}
+ .switch-game .shield-owner{padding:3px 7px;gap:3px;font-size:13px}
+ .switch-game .shield-strip{margin-top:7px}
+ .switch-game .power-report,.switch-game .multi+.power-report{margin:9px auto 0;padding:6px 8px;gap:7px;font-size:14px}
+ .switch-game .power-preview{font-size:15px;gap:5px}
+ .switch-game .classic-rule{font-size:13px}
+ .switch-game .lesson-powers{padding:11px;gap:8px;font-size:15px}
+}
+@media(max-width:700px){
+ .switch-game .with-powers .handcard-top em{top:-12px;right:-2px;font-size:12px;line-height:1.1;padding:1px 4px}
+ .switch-game #app .with-powers .wordcard.received .handcard-top em{border-width:1px}
+ .switch-game .after-power .turn-bar{margin-bottom:10px;gap:3px}
+ .switch-game .after-power .player{margin-top:7px}
+ .switch-game .after-power .my-cards{row-gap:16px}
+ .switch-game #app .after-power .player .my-cards .wordcard{min-height:102px;padding:3px 6px 15px}
+ .switch-game #app .after-power .player .my-cards .wordcard .art-frame{min-height:28px;padding-top:1px}
+ .switch-game #app .after-power .player .my-cards .wordcard .word-art{width:47px;height:27px}
+ .switch-game #app .after-power .player .my-cards .wordcard strong{margin:0 0 4px}
+ .switch-game .after-power .chain-zone{gap:10px 8px}
+ .switch-game .after-power .card-strip:not(.opening){gap:7px}
+ .switch-game #app .after-power .card-strip .table-card:not(:only-child){width:auto;min-width:0;max-width:100%;padding:5px 6px 6px;border-radius:11px;border-top:4px solid var(--paper);box-shadow:0 3px #142545}
+ .switch-game #app .after-power .card-strip .table-card:not(:only-child) .label{position:absolute;width:1px;height:1px;clip-path:inset(100%);overflow:hidden}
+ .switch-game #app .after-power .card-strip .table-card:not(:only-child) .word-art{display:none}
+ .switch-game #app .after-power .card-strip .table-card b{font-size:16px;line-height:1.2;margin:0}
+ .switch-game #app .after-power .readable:not(.sr-only){font-size:19px;margin-top:8px}
+ .switch-game .after-power .sky{padding-bottom:12px}
+}

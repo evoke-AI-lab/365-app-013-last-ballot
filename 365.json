@@ -1,24 +1,24 @@
 {
   "slug": "last-ballot",
   "name": {
-    "zh-HK": "最後一票",
-    "en": "The Last Ballot"
+    "zh-HK": "造句接龍",
+    "en": "Sentence Switch"
   },
   "tagline": {
-    "zh-HK": "同一批選票，三種點票方法，會選出三個不同的方案嗎？",
-    "en": "Could the same ballots produce three different winners?"
+    "zh-HK": "接一句「可是」讓對方抽兩張，還是先為自己贏一面護盾？",
+    "en": "Add “but then” to make your rival draw two, or finish a sentence to earn a shield?"
   },
   "description": {
-    "zh-HK": "在同一份議案切換點票方法，比較得票、排序和勝出者。先看總數，再看各區受惠情況，重投後解釋差異。",
-    "en": "Run a vote, compare three counting rules, then reveal who benefits and ask the class to vote again."
+    "zh-HK": "與阿咕或身旁的同學輪流出牌，用中文或英文接故事。在任何一句的前後加詞，用連接詞進攻，用分句或結局防守。先出完手牌便勝出。",
+    "en": "Take turns with Pip or a classmate to build stories in Chinese or English. Add words at either end of any line. Attack with a Link or defend with a Clause or Ending. Play your last card to win."
   },
   "audiences": [
     "teacher",
     "student"
   ],
   "subjects": [
-    "maths",
-    "cross"
+    "chinese",
+    "english"
   ],
   "levels": [
     "primary",
@@ -31,5 +31,9 @@
   "screenshots": [
     "https://raw.githubusercontent.com/evoke-AI-lab/365-app-013-last-ballot/main/catalogue/preview.webp"
   ],
-  "icon": "https://raw.githubusercontent.com/evoke-AI-lab/365-app-013-last-ballot/main/catalogue/icon.png"
+  "icon": "https://raw.githubusercontent.com/evoke-AI-lab/365-app-013-last-ballot/main/catalogue/icon.png",
+  "languages": [
+    "zh",
+    "en"
+  ]
 }

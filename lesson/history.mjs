@@ -31,14 +31,14 @@ export function gameNotebook(settings,language) {
   to.push(old)
   return true
  }
- function open(content,expected) {
+ function open(content,expected,fromFile=true) {
   const data=book.read(content)
   if(Object.values(data).some(v=>v.rules!=='powers-4')){
    const old=JSON.parse(content)
    for(const code of settings.codes)old.data[code]=upgrade(data[code])
    content=JSON.stringify(old)
   }
-  if(!book.open(content,expected))return false
+  if(!book.open(content,expected,fromFile))return false
   histories.clear()
   return true
  }

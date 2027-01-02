@@ -1,3 +1,4 @@
+import { keeps, isKept, onKept, keptChanged } from './kept.mjs'
 import { activity, workWords, dd365Lessons } from '../lib/i18n.ts'
 import { entryLocale } from './room/boundary.mjs'
 import { download } from './room/records.mjs'
@@ -36,9 +37,29 @@ export function start() {
     b.textContent=label(name==='guide'?'help':name)
     head.append(b)
   }
+  // Read the same document as Open project, without issuing or cancelling a download receipt.
+  let seen = project.revision()
+  keeps('notebook', {
+    data: () => JSON.parse(project.text()),
+    read(value) {
+      const text = JSON.stringify(value)
+      project.read(text)
+      return text
+    },
+    begun: () => project.revision() > 0,
+    put(text) {
+      if (!project.open(text, project.revision(), false)) throw Error('Project changed')
+      draw()
+    },
+  })
+  onKept(() => status())
   function status(confirm=null) {
+    if (seen !== project.revision()) {
+      seen = project.revision()
+      keptChanged()
+    }
     window.dispatchEvent(new CustomEvent('dd365:project',{
-      cancelable:true, detail:{channel:'project',dirty:project.dirty(),confirm},
+      cancelable:true, detail:{channel:'project',dirty:project.dirty()&&!isKept(),confirm},
     }))
     for(const [op,can] of [['undo',project.canUndo(code)],['redo',project.canRedo(code)]])
       head.querySelector('[data-w="'+op+'"]').disabled=!can

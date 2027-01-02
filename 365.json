@@ -35,5 +35,43 @@
   "languages": [
     "zh",
     "en"
-  ]
+  ],
+  "guide": {
+    "search": {
+      "zh-HK": [
+        "造句",
+        "連接詞",
+        "語序",
+        "分句",
+        "故事接龍",
+        "英語寫作",
+        "中文寫作"
+      ],
+      "en": [
+        "sentence building",
+        "conjunctions",
+        "word order",
+        "clauses",
+        "collaborative stories",
+        "English writing",
+        "Chinese writing"
+      ]
+    },
+    "classroom": {
+      "zh-HK": "選中文或英文，先示範在同一句前後各加一張牌，請學生朗讀改動前後的句子。兩人接力時，每次出牌都要解釋新詞與前文的關係。\n\n選一句有轉折的句子，試在另一端接牌。請同學比較兩個版本，找出哪個較自然，再說明標點或連接詞如何改變意思。",
+      "en": "Choose Chinese or English. Add a card to each end of one line and read the sentence before and after the change. In pairs, explain how each new word connects to the story.\n\nChoose a sentence with a contrast and try adding a card at the opposite end. Read both versions and explain how a conjunction or punctuation changes the meaning."
+    },
+    "faq": [
+      {
+        "question": {
+          "zh-HK": "遊戲接受了一句話，是否代表它讀起來自然？",
+          "en": "Does an accepted move guarantee a natural sentence?"
+        },
+        "answer": {
+          "zh-HK": "請另一組朗讀並覆述意思。若對方需要猜主語或前因後果，試補上分句或換一個連接詞，再讀一次。",
+          "en": "Ask another pair to read it aloud and retell the meaning. If they have to guess who acted or why, add a clause or change the connecting word and read it again."
+        }
+      }
+    ]
+  }
 }

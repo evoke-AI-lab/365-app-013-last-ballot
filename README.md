@@ -104,3 +104,9 @@ The development server listens on [3651](http://localhost:3651/). The preview sc
 入口沿用 `/last-ballot`。作品檔及課堂回應沿用 `sentence-switch` 識別碼，試玩版的作品可以繼續使用。
 
 The registered route stays at `/last-ballot`. Projects and classroom responses keep the `sentence-switch` identifier from the preview.
+
+## 保留作品 · Keep work
+
+在「檔案」可選擇保留作品，預設關閉。保留兩種語言的牌局和故事。共用裝置請用作品檔。裝置副本只適用於同一瀏覽器。若管理員已為本程式開啟 365 帳戶儲存，使用者可另行確認保留帳戶副本，供同一帳戶跨裝置取回。請勿輸入私人資料。在共用電腦只用作品檔，並保留最新的下載檔案作備份。刪除副本後，已開啟的作品仍在本頁。
+
+In Files, keeping work is off by default. Keeps the games and stories in both languages. Use a project file on shared devices. A device copy stays in this browser. Where a portal administrator has enabled storage for this app, the user can confirm an account copy for use on another device. Use project files on shared computers. Keep personal details out of the work and download a backup. Removing a copy leaves the current page open.

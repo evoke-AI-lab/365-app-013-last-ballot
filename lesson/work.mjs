@@ -49,16 +49,17 @@ export function notebook({key, codes, initial, valid}) {
         parsed.version!==1 || parsed.key!==key || !check(parsed.data)) throw Error('Invalid file')
     return parsed.data
   }
-  function open(text, expectedRevision) {
+  function open(text, expectedRevision, fromFile = true) {
     if (expectedRevision!==revision) return false
     const loaded=read(text)
     undo.length=redo.length=0
     state=loaded
-    baseline=encode(state)
+    if (fromFile) baseline=encode(state)
     changed()
     return true
   }
   return {
+    text:()=>encode(state),
     get:code=>structuredClone(state[code]), set, dirty, read, request, open,
     revision:()=>revision, undo:()=>move(undo,redo), redo:()=>move(redo,undo),
     canUndo:()=>undo.length>0, canRedo:()=>redo.length>0,
